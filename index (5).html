@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eng Amer Karim — Rasm | رسم بالضوء</title>
+<meta name="description" content="Rasm من Eng Amer Karim: لوحة ترسم عليها بالضوء — الخطوط بتلمع وتتلاشى، وتحفظ لوحاتك.">
+<style>
+:root{--bg:#06070e;--panel:rgba(16,18,30,.8);--line:rgba(150,160,200,.2);--ink:#e9ecf8;--dim:#98a2c2;--a:#7ef0d0;--b:#ff9ec4;--c:#ffd79a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#06070e;color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+.shell{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:20;background:rgba(6,7,14,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{max-width:1040px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
+.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--a),#3c9d86 60%,var(--b));box-shadow:0 0 22px rgba(126,240,208,.4);flex:none}
+h1{font-size:15.5px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{font-size:11.5px;color:var(--dim)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:transparent;border:1px solid transparent;color:var(--dim);padding:7px 12px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+nav button.on{color:#04120e;background:linear-gradient(135deg,var(--a),#3c9d86);font-weight:800}
+nav button:hover{color:var(--ink)}
+main{flex:1;max-width:1040px;margin:0 auto;padding:16px;width:100%}
+section{display:none;animation:f .4s ease}
+section.on{display:block}
+@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:20px;margin:4px 0 4px}
+.lead{color:var(--dim);font-size:13.5px;margin:0 0 12px}
+.wrap{display:grid;grid-template-columns:1fr 250px;gap:14px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.board{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#04050a;touch-action:none}
+#pad{display:block;width:100%;height:min(60vh,520px);cursor:crosshair}
+.board .tip{position:absolute;bottom:8px;inset-inline:12px;font-size:11.5px;color:var(--dim);pointer-events:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+label{display:block;font-size:12px;color:var(--dim);margin:9px 0 4px}
+input[type=range]{width:100%;accent-color:#7ef0d0}
+.colors{display:flex;gap:7px;margin-top:6px;flex-wrap:wrap}
+.sw{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.sw.on{border-color:#fff}
+button.go{width:100%;margin-top:12px;padding:11px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--a),#3c9d86);color:#04120e;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit}
+button.go.alt{background:linear-gradient(135deg,var(--b),#b0567c);color:#1c0610}
+.mini{background:transparent;border:1px solid var(--line);color:var(--dim);border-radius:9px;padding:6px 10px;font-size:11.5px;cursor:pointer;font-family:inherit;margin-top:8px;width:100%}
+.mini:hover{color:var(--a);border-color:var(--a)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}
+.gal .it{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#04050a}
+.gal img{display:block;width:100%;height:110px;object-fit:cover}
+.gal .mt{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-size:10.5px;color:var(--dim)}
+.empty{color:var(--dim);font-size:12.5px;text-align:center;padding:18px;border:1px dashed var(--line);border-radius:12px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:14px;text-align:center;color:var(--dim);font-size:12px}
+.note{font-size:12px;color:var(--dim);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <div class="bar">
+    <div class="brand"><div class="logo"></div><div style="min-width:0"><h1>Eng Amer Karim — Rasm</h1><div class="tag">رسم بالضوء · خطوط بتلمع وتتلاشى</div></div></div>
+    <nav id="nav">
+      <button data-s="draw" class="on">ارسم</button>
+      <button data-s="gal">معرضي</button>
+      <button data-s="about">عن الموقع</button>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="s-draw" class="on">
+    <h2>ارسم بالضوء</h2>
+    <p class="lead">حرّك إصبعك أو الماوس — الخط بيسيب أثر ضوء بيلمع وبيتلاشى. اضغط «ثبّت اللوحة» لو عايز توقف التلاشي.</p>
+    <div class="wrap">
+      <div class="board">
+        <canvas id="pad"></canvas>
+        <div class="tip" id="tip">جرب ترسم دايرة بسرعة، وسيب إيدك شوية تشوف الضوء بيهدى.</div>
+      </div>
+      <div>
+        <div class="card">
+          <label>لون الضوء</label>
+          <div class="colors" id="colors"></div>
+          <label>سُمك الخط: <span id="lSize">6</span></label>
+          <input type="range" id="size" min="1" max="26" value="6">
+          <label>سرعة التلاشي: <span id="lFade">متوسط</span></label>
+          <input type="range" id="fade" min="0" max="100" value="55">
+          <button class="go" id="freeze">ثبّت اللوحة</button>
+          <button class="go alt" id="save">احفظ في المعرض</button>
+          <button class="mini" id="clear">امسح اللوحة</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-gal">
+    <h2>معرضي</h2>
+    <p class="lead">كل لوحة بتحفظها بتتحفظ على جهازك، وتقدر تنزّلها صورة.</p>
+    <div class="card">
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="note" id="cnt" style="margin:0"></span></div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <section id="s-about">
+    <h2>عن الموقع</h2>
+    <p class="lead">رسم: لوحة ضوء بتشتغل كلها في متصفحك.</p>
+    <div class="card">
+      <p style="margin-top:0">الخطوط بتترسم على Canvas بطبقات شفافة فوق بعض، وكل إطار بيخفّف اللي قبله، فبيطلع أثر ضوء حقيقي زي التصوير طويل التعريض. الإعدادات: اللون، السُمك، وسرعة التلاشي.</p>
+      <p>اللوحات بتتحفظ في localStorage على جهازك، ومفيش أي رفع لأي سيرفر. الصور اللي بتشوفها هي رسمك انت.</p>
+      <p style="color:var(--dim);font-size:12.5px;margin-bottom:0">Eng Amer Karim — Rasm</p>
+    </div>
+  </section>
+</main>
+<footer>Eng Amer Karim — Rasm · لوحاتك محفوظة على جهازك بس.</footer>
+</div>
+<script>
+"use strict";
+var nav=document.getElementById("nav");
+function show(n){
+  [].forEach.call(document.querySelectorAll("main section"),function(s){ s.classList.toggle("on",s.id==="s-"+n); });
+  [].forEach.call(nav.children,function(b){ b.classList.toggle("on",b.dataset.s===n); });
+  if(n==="gal") renderGallery();
+  if(n==="draw") sizePad();
+}
+nav.onclick=function(e){ if(e.target.dataset.s){ show(e.target.dataset.s); blip(640); } };
+
+var actx=null;
+function blip(f){ try{ if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==="suspended") actx.resume();
+  var o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,actx.currentTime); g.gain.exponentialRampToValueAtTime(.05,actx.currentTime+.02);
+  g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.7);
+  o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime+.75); }catch(e){} }
+
+/* palette */
+var COLORS=["#7ef0d0","#ff9ec4","#ffd79a","#8fb4ff","#c9a7ff","#ffffff"];
+var color=COLORS[0];
+var cbox=document.getElementById("colors");
+COLORS.forEach(function(c,i){
+  var d=document.createElement("div"); d.className="sw"+(i===0?" on":""); d.style.background=c;
+  d.onclick=function(){ color=c; [].forEach.call(cbox.children,function(x){x.classList.remove("on");}); d.classList.add("on"); };
+  cbox.appendChild(d);
+});
+
+/* painting */
+var pad=document.getElementById("pad"), px=pad.getContext("2d");
+var frozen=false, drawing=false, last=null, fadeSpeed=55;
+function sizePad(){
+  var r=pad.getBoundingClientRect();
+  var img=pad.width?px.getImageData(0,0,pad.width,pad.height):null;
+  pad.width=Math.max(320,Math.round(r.width)); pad.height=Math.max(260,Math.round(r.height));
+  px.fillStyle="#04050a"; px.fillRect(0,0,pad.width,pad.height);
+  if(img){ try{ px.putImageData(img,0,0); }catch(e){} }
+}
+function pos(e){
+  var r=pad.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*(pad.width/r.width), y:(e.clientY-r.top)*(pad.height/r.height)};
+}
+function draw(e){
+  if(!drawing) return;
+  var p=pos(e);
+  var size=parseInt(document.getElementById("size").value,10);
+  px.globalCompositeOperation="lighter";
+  px.strokeStyle=color; px.lineWidth=size; px.lineCap="round"; px.lineJoin="round";
+  px.shadowColor=color; px.shadowBlur=size*2.4;
+  px.beginPath();
+  if(last){ px.moveTo(last.x,last.y); px.lineTo(p.x,p.y); } else { px.moveTo(p.x,p.y); px.lineTo(p.x+.1,p.y+.1); }
+  px.stroke();
+  px.shadowBlur=0; px.globalCompositeOperation="source-over";
+  last=p;
+}
+pad.addEventListener("pointerdown",function(e){ if(frozen) return; drawing=true; last=null; draw(e); pad.setPointerCapture(e.pointerId); });
+pad.addEventListener("pointermove",draw);
+pad.addEventListener("pointerup",function(){ drawing=false; last=null; });
+pad.addEventListener("pointerleave",function(){ drawing=false; last=null; });
+
+function fadeLoop(){
+  if(!frozen){
+    px.globalCompositeOperation="source-over";
+    var a=0.008+fadeSpeed/100*0.06;
+    px.fillStyle="rgba(4,5,10,"+a.toFixed(3)+")";
+    px.fillRect(0,0,pad.width,pad.height);
+  }
+  requestAnimationFrame(fadeLoop);
+}
+document.getElementById("size").oninput=function(){ document.getElementById("lSize").textContent=this.value; };
+document.getElementById("fade").oninput=function(){
+  fadeSpeed=parseInt(this.value,10);
+  document.getElementById("lFade").textContent=fadeSpeed<25?"بطيء":(fadeSpeed<70?"متوسط":"سريع");
+};
+document.getElementById("freeze").onclick=function(){
+  frozen=!frozen; this.textContent=frozen?"سيب اللوحة تتلاشى":"ثبّت اللوحة";
+  if(frozen) document.getElementById("tip").textContent="اللوحة متثبتة — الضوء مش هيتلاشى. ارسم فوقها براحتك.";
+  else document.getElementById("tip").textContent="اللوحة بتتلاشى تاني. جرب ترسم دايرة بسرعة.";
+};
+document.getElementById("clear").onclick=function(){
+  px.fillStyle="#04050a"; px.fillRect(0,0,pad.width,pad.height); last=null;
+};
+
+/* gallery */
+var KEY="rasm_paintings_v1";
+function items(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
+function persist(l){ try{ localStorage.setItem(KEY,JSON.stringify(l)); }catch(e){} }
+function thumb(){
+  var c=document.createElement("canvas"); c.width=360; c.height=Math.round(360*pad.height/pad.width);
+  c.getContext("2d").drawImage(pad,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",0.72);
+}
+document.getElementById("save").onclick=function(){
+  var data=thumb(), l=items();
+  l.unshift({id:"p"+Date.now().toString(36),data:data,ts:Date.now()});
+  persist(l.slice(0,24));
+  document.getElementById("tip").textContent="اتحفظت في المعرض. ("+l.length+" لوحة)";
+  blip(720); renderGallery();
+};
+function renderGallery(){
+  var l=items(), box=document.getElementById("gal");
+  document.getElementById("cnt").textContent=l.length+" لوحة محفوظة";
+  if(!l.length){ box.innerHTML='<div class="empty" style="grid-column:1/-1">لسه مفيش لوحات. ارسم واحدة واضغط «احفظ في المعرض».</div>'; return; }
+  box.innerHTML="";
+  l.forEach(function(it,i){
+    var d=document.createElement("div"); d.className="it";
+    var when=new Date(it.ts).toLocaleDateString("ar-EG",{day:"numeric",month:"short"});
+    d.innerHTML='<img src="'+it.data+'" alt="لوحة ضوء">'+
+      '<div class="mt"><span>'+when+'</span><span><a href="'+it.data+'" download="rasm-'+i+'.jpg" style="color:var(--a);text-decoration:none">تنزيل</a> · <a href="#" data-d="'+i+'" style="color:var(--b);text-decoration:none">حذف</a></span></div>';
+    box.appendChild(d);
+  });
+  [].forEach.call(box.querySelectorAll("a[data-d]"),function(a){
+    a.onclick=function(ev){ ev.preventDefault(); var l2=items(); l2.splice(+a.dataset.d,1); persist(l2); renderGallery(); };
+  });
+}
+sizePad(); fadeLoop(); renderGallery();
+addEventListener("resize",function(){ if(document.getElementById("s-draw").classList.contains("on")) sizePad(); });
+</script>
+</body>
+</html>
